@@ -2,8 +2,8 @@ name: Update LeetCode Card
 
 on:
   schedule:
-    - cron: '0 4 * * *' # Автообновление раз в сутки в 04:00 UTC
-  workflow_dispatch:    # Позволяет запускать вручную
+    - cron: '0 4 * * *' 
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -19,13 +19,13 @@ jobs:
         with:
           username: Ytirity
           theme: github-dark 
-          heatmap: true
-          output: assets/leetcode.svg
+          heatmap: false
+          output: .github/assets/leetcode.svg
 
       - name: Commit card
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/leetcode.svg
+          git add .github/assets/leetcode.svg
           git diff --cached --quiet || git commit -m "Update LeetCode stats"
           git push
