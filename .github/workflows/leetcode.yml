@@ -18,12 +18,14 @@ jobs:
         uses: Sagargupta16/leetcode-card-action@v1
         with:
           username: Ytirity
+          title: "LEETCODE STATS"
           theme: github-dark 
           heatmap: false
           output: .github/assets/leetcode.svg
 
-      - name: Commit card
+      - name: Clean & Commit card
         run: |
+          sed -i 's/No contests yet//g' .github/assets/leetcode.svg
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add .github/assets/leetcode.svg
