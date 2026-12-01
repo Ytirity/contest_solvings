@@ -25,10 +25,18 @@ jobs:
 
       - name: Crop & Commit card
         run: |
-          sed -i 's/No contests yet//g' .github/assets/leetcode.svg
-          sed -i 's/viewBox="0 0 [0-9]*/viewBox="430 0 380/g; s/width="[0-9]*"/width="380"/g' .github/assets/leetcode.svg
+          python3 -c '
+          import re
+          s = open(".github/assets/leetcode.svg").read()
+          s = s.replace("No contests yet", "")
+          s = re.sub(r"(<svg[^>]*?)viewBox=\"[^\"]*\"", r"\1viewBox=\"530 0 310 180\"", s, count=1)
+          s = re.sub(r"(<svg[^>]*?)width=\"[^\"]*\"", r"\1width=\"310\"", s, count=1)
+          s = re.sub(r"(<rect[^>]*?)x=\"[^\"]*\"", r"\1x=\"530\"", s, count=1)
+          s = re.sub(r"(<rect[^>]*?)width=\"[^\"]*\"", r"\1width=\"310\"", s, count=1)
+          open(".github/assets/leetcode.svg", "w").write(s)
+          '
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "github-actions[bot]@://github.com"
           git add .github/assets/leetcode.svg
           git diff --cached --quiet || git commit -m "Update LeetCode stats"
           git push
